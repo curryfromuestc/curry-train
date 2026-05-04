@@ -1,5 +1,5 @@
 ---
-description: Use this agent to propose an Optuna search space and kick off a hyperparameter study. Trigger when the user runs /curry-train:hpo-proposer, asks to "tune hyperparameters", "set up an Optuna sweep", "search over LR and weight decay", or "find the best hyperparameters for this experiment". Operates only on configs that already passed Stage 3 pre-validation.
+description: Use this agent to propose an Optuna search space and kick off a hyperparameter study. Trigger when the user asks to "tune hyperparameters", "set up an Optuna sweep", "search over LR and weight decay", or "find the best hyperparameters for this experiment". Operates only on configs that already passed Stage 3 pre-validation.
 capabilities:
   - Read the project's current config and recent run journals
   - Propose a defensible Optuna search space (parameters, ranges, scales)

@@ -69,7 +69,7 @@ OK
 
 ## Adding a new model
 
-Use `/curry-train:new-experiment <name>` from Claude Code. The `scaffolder` agent will generate `curry_train/models/<name>/{config,model,checkpoint,protocol}.py` plus a Hydra config. Then run `/curry-train:bench` to confirm it produces a finite loss in one step.
+In Claude Code, ask in natural language — e.g. "scaffold a new model called <name>" or "add a model called <name>". The `new-experiment` skill auto-activates and the `scaffolder` agent will generate `curry_train/models/<name>/{config,model,checkpoint,protocol}.py` plus a Hydra config. Then ask Claude to smoke-test the runtime (the `bench` skill auto-activates) to confirm it produces a finite loss in one step.
 
 ## Adding a primitive implementation
 

@@ -1,17 +1,14 @@
 ---
 name: runs-diff
-description: Compare two training runs and produce a concise markdown diff covering config, key metrics, loss curves, and grad-norm trajectory. Use when the user runs /curry-train:runs-diff, asks to "compare run A and run B", "diff two experiments", "did this change actually help", or "is this run better than the previous one". This is both the implementation of the action and the methodology guide for variance-aware comparison.
-argument-hint: "<run-a> <run-b> [--metric=<name>]"
-allowed-tools: ["Bash", "Read", "Glob", "Grep"]
+description: Compare two training runs and produce a concise markdown diff covering config, key metrics, loss curves, and grad-norm trajectory. Activate when the user asks to "compare run A and run B", "diff two experiments", "did this change actually help", or "is this run better than the previous one". This is both the implementation of the action and the methodology guide for variance-aware comparison.
 ---
 
-# /curry-train:runs-diff — compare two runs
+# Compare two runs
 
 Produce a short, decision-grade comparison between two run directories. Output is markdown with a config diff table, a metric delta table, and a one-line verdict that explicitly states whether the difference is within trial variance (i.e., probably noise) or appears real.
 
 ## When to invoke
 
-- User runs `/curry-train:runs-diff <a> <b>`.
 - User asks: "did experiment X help?", "compare these two runs", "is run B better than run A?".
 - After any `stage6-variance-aware-decision` skill activation that needs concrete numbers.
 

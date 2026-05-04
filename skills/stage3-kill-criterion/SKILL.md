@@ -78,7 +78,7 @@ The training loop calls `criteria.check(state)` once per step and exits cleanly 
 
 4. After killing, the user should:
    - Read the killed run's journal entry to confirm the kill was correct (no false positives).
-   - Run `/curry-train:diagnose` on the killed run to check what went wrong (if it was a real failure, not a comparison loss).
+   - Invoke the `diagnose` skill on the killed run to check what went wrong (if it was a real failure, not a comparison loss).
 
 5. If the user resists predefining a kill criterion ("but what if it recovers?"), point out that **runs that need to recover from a 5× loss spike for 100 steps approximately never produce competitive final losses**. This is empirically robust.
 

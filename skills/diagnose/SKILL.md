@@ -1,17 +1,14 @@
 ---
 name: diagnose
-description: Diagnose a training failure or stall by inspecting recent logs, loss curves, OOM traces, NaN events, and config. Use when the user runs /curry-train:diagnose, asks "why did my training crash", "loss went to NaN", "OOM during step X", "training is not improving", "help me debug this run". Delegates to the failure-diagnoser agent.
-argument-hint: "[run-dir | log-file]"
-allowed-tools: ["Bash", "Read", "Glob", "Grep"]
+description: Diagnose a training failure or stall by inspecting recent logs, loss curves, OOM traces, NaN events, and config. Activate when the user asks "why did my training crash", "loss went to NaN", "OOM during step X", "training is not improving", or "help me debug this run". Delegates to the failure-diagnoser agent.
 ---
 
-# /curry-train:diagnose — diagnose a failed or stalled run
+# Diagnose a failed or stalled run
 
 Read the artifacts of a recent run, classify the failure mode, and produce a ranked list of likely causes with concrete fixes. Most of the analytical work is delegated to the `failure-diagnoser` agent.
 
 ## When to invoke
 
-- User runs `/curry-train:diagnose [path]`.
 - User asks: "why did this crash", "loss is NaN", "OOM at step X", "loss is flat", "gradients exploded", "training stalled".
 - After a non-zero-exit training run when the user wants help understanding what happened.
 

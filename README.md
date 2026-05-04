@@ -25,7 +25,7 @@ Stage 3 is where most projects waste compute and where curryTrain provides the m
 
 ## Components
 
-- **47 skills** organized as: 5 user-invoked (slash) + 24 methodology + 14 primitive + 4 infra
+- **47 skills** organized as: 1 user-invoked (slash) + 4 workflow + 24 methodology + 14 primitive + 4 infra. Only `/curry-train:init` is exposed as a slash command; the other 46 skills auto-activate from natural-language phrasing in your messages.
 - **4 specialized agents**: scaffolder, hpo-proposer, failure-diagnoser, runs-diff
 - **0 hooks**, **0 MCP servers** — the plugin stays light and explicit
 - **Python template** at `template/curry_train/` — a minimal layered scaffold (Runtime / Primitive / Model) you copy into your project via `/curry-train:init`
@@ -41,7 +41,7 @@ In Claude Code, run:
 /plugin install curry-train@curry-train
 ```
 
-This adds the GitHub repo as a marketplace and installs the `curry-train` plugin from it. After installation, the slash commands (`/curry-train:init`, `/curry-train:bench`, etc.) and the methodology skills become available in your sessions.
+This adds the GitHub repo as a marketplace and installs the `curry-train` plugin from it. After installation, the `/curry-train:init` slash command and all description-activated skills (workflow, methodology, primitive, infra) become available in your sessions.
 
 ### Option B — Local development install
 
@@ -63,18 +63,22 @@ claude --plugin-dir /path/to/curry-train
 
 ## Quick start
 
-```bash
-# 1. Bootstrap a new training project (copies the Python template into ./curry_train)
-/curry-train:init my-experiment
+`/curry-train:init` is the only explicit slash command; everything else activates from natural-language phrasing.
 
-# 2. Walk through the methodology stages
-/curry-train:new-experiment my-model    # scaffolds model.py / dataset.py / config.yaml
-# ...iterate through stages 1-6...
-/curry-train:diagnose                   # when a run fails or stalls
-/curry-train:runs-diff <a> <b>          # compare two runs
+```bash
+# Bootstrap a new training project (copies the Python template into ./curry_train)
+/curry-train:init my-experiment
 ```
 
-You can also just ask Claude in natural language: skills auto-activate based on what you describe ("how do I check my init loss is reasonable", "find a learning rate", "is my improvement real or noise", etc.).
+Then drive the rest of the workflow by describing what you want:
+
+- "scaffold a new model called my-model"          → `new-experiment` skill (Stage 1)
+- "smoke-test the runtime / time one optimizer step" → `bench` skill
+- "this run crashed / loss went to NaN, help me debug" → `diagnose` skill
+- "compare run A and run B / did this change actually help?" → `runs-diff` skill
+- "how do I check my init loss is reasonable", "find a learning rate", "is my improvement real or noise" → the matching methodology skill auto-activates
+
+This is by design: the methodology lives in skills and trips on what you describe, so you don't have to memorize a command surface.
 
 ## Stack opinions (V1)
 

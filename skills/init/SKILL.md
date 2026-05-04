@@ -40,7 +40,7 @@ Copy the curryTrain Python template from `${CLAUDE_PLUGIN_ROOT}/template/curry_t
 6. **Print next-step guidance.** Tell the user, in this order:
    - Where the code now lives.
    - To `cd` into it and `pip install -e .` if a `pyproject.toml` exists.
-   - That `/curry-train:new-experiment` is the natural next command (Stage 1: Skeleton).
+   - That the `new-experiment` skill is the natural next step (Stage 1: Skeleton) — they can ask in plain English to "scaffold a new experiment" or "add a model called X".
    - That the layered architecture (Runtime ↔ Primitive ↔ Model) is documented in the copied `README.md` and the `stage1-scaffolder` skill.
 
 ## Boundaries

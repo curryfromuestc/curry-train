@@ -106,7 +106,7 @@ Wire backends as **additional sinks**, not as the primary store. See `infra-trac
 
 4. For long runs, periodically tail `events.jsonl` — events are the high-signal record of what happened.
 
-5. When the user later asks "did experiment X help", the journal is what powers the answer (`/curry-train:runs-diff`).
+5. When the user later asks "did experiment X help", the journal is what powers the answer (the `runs-diff` skill auto-activates on that phrasing).
 
 ## Boundaries
 

@@ -1,5 +1,5 @@
 ---
-description: Use this agent to diagnose a failed or stalled training run by reading recent logs, metrics, config, and traces. Trigger when the user runs /curry-train:diagnose, asks "why did this crash", reports NaN/OOM/divergence, or shows an unhealthy loss curve. Produces a structured diagnosis with ranked candidate causes and fixes.
+description: Use this agent to diagnose a failed or stalled training run by reading recent logs, metrics, config, and traces. Trigger when the user asks "why did this crash", reports NaN/OOM/divergence, or shows an unhealthy loss curve. Produces a structured diagnosis with ranked candidate causes and fixes.
 capabilities:
   - Classify failures (NaN, OOM, divergence, stall, crash, unclear)
   - Read training logs, config.yaml, metrics.jsonl, traces, env info

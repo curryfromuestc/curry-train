@@ -1,19 +1,16 @@
 ---
 name: bench
-description: Run a short, reproducible benchmark of one optimizer step (forward + backward + optimizer step over N microbatches) using the project's registered runtime. Use when the user runs /curry-train:bench, asks to "benchmark a training step", "measure throughput", "time one optimizer step", or "smoke test the runtime". Wraps run_accumulated_step from curry_train.benchmark.
-argument-hint: "[--model=<name>] [--steps=N] [--accum=K]"
-allowed-tools: ["Bash", "Read", "Write", "Glob"]
+description: Run a short, reproducible benchmark of one optimizer step (forward + backward + optimizer step over N microbatches) using the project's registered runtime. Activate when the user asks to "benchmark a training step", "measure throughput", "time one optimizer step", or "smoke test the runtime". Wraps run_accumulated_step from curry_train.benchmark.
 ---
 
-# /curry-train:bench — quick training-step benchmark
+# Quick training-step benchmark
 
 Execute `run_accumulated_step` from `curry_train.benchmark` over a small number of optimizer steps and report wall-clock, tokens/sec, peak memory, and final loss. The intent is **smoke testing**, not throughput tuning — see `stage4-capacity-sweep` and `stage4-optuna-integration` for proper benchmarking.
 
 ## When to invoke
 
-- User runs `/curry-train:bench`.
 - User asks: "smoke test the runtime", "time a step", "is the model running at all", "how many tokens/sec", "verify the accumulation works".
-- After `/curry-train:new-experiment` to confirm the freshly scaffolded model produces a non-NaN loss in one step.
+- After scaffolding a new experiment via the `new-experiment` skill, to confirm the freshly scaffolded model produces a non-NaN loss in one step.
 
 ## Inputs
 
@@ -45,7 +42,7 @@ Execute `run_accumulated_step` from `curry_train.benchmark` over a small number 
 ## Output template
 
 ```markdown
-# /curry-train:bench — model=<name>, steps=N, accum=K
+# bench — model=<name>, steps=N, accum=K
 
 | step | loss   | grad-norm | tokens | step-time (s) | peak-mem (MiB) |
 |------|--------|-----------|--------|---------------|----------------|
@@ -66,5 +63,5 @@ verdict: <ok | NaN-loss | grad-norm-zero | step-time-unstable>
 ## Failure modes
 
 - **No registered model**: list registered models from `curry_train.models.list_models()` and ask the user which one.
-- **Runtime build fails**: surface the traceback verbatim, then suggest `/curry-train:diagnose`.
+- **Runtime build fails**: surface the traceback verbatim, then suggest the `diagnose` skill (the user can ask to debug the failure in natural language).
 - **dummy_batch missing**: tell the user to add it to their model package; refer them to `stage1-scaffolder` for the template.

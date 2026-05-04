@@ -1,5 +1,5 @@
 ---
-description: Use this agent to scaffold a new model package (config.py, model.py, checkpoint.py, protocol.py + Hydra config) inside a curryTrain project. Trigger when the user runs /curry-train:new-experiment, asks to "add a new model called X", "scaffold an experiment", or "generate a curryTrain model from this HF model".
+description: Use this agent to scaffold a new model package (config.py, model.py, checkpoint.py, protocol.py + Hydra config) inside a curryTrain project. Trigger when the user asks to "add a new model called X", "scaffold an experiment", or "generate a curryTrain model from this HF model".
 capabilities:
   - Generate a four-file model package matching curryTrain's layered architecture
   - Pre-fill config from a HuggingFace path when provided

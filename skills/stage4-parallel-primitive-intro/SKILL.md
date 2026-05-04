@@ -88,7 +88,7 @@ For sequences longer than what fits in a single GPU's attention memory (typicall
    - MoE-specific routing → EP.
    - Long context → CP.
 
-3. Add **one primitive at a time** and re-bench (`/curry-train:bench`). Confirm it produces the expected speed/memory change before stacking.
+3. Add **one primitive at a time** and re-bench (`bench` skill — ask Claude to smoke-test the runtime). Confirm it produces the expected speed/memory change before stacking.
 
 4. Validate the parallelism implementation against a non-parallel reference using **white-box numerical comparison** (`template/curry_train/validation/whitebox.py`). One-step loss and grad-norm should match within fp32 numerical noise. This is critical — most parallelism bugs produce silently-wrong gradients.
 

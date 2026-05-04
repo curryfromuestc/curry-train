@@ -1,18 +1,14 @@
 ---
 name: new-experiment
-description: Scaffold a new model + dataset + config triple inside an existing curryTrain project. Use when the user runs /curry-train:new-experiment, asks to "add a new model to curryTrain", "scaffold a new experiment", "generate model.py/dataset.py/config.yaml for X", or describes an idea they want to start training. Delegates the actual generation to the scaffolder agent.
-argument-hint: "<model-name> [--task=lm|cls|mt|cv|snn] [--from=<hf-path>]"
-allowed-tools: ["Bash", "Read", "Write", "Glob", "Grep"]
-disable-model-invocation: true
+description: Scaffold a new model + dataset + config triple inside an existing curryTrain project. Activate when the user asks to "add a new model to curryTrain", "scaffold a new experiment", "generate model.py / dataset.py / config.yaml for X", or describes an idea they want to start training. Delegates the actual generation to the scaffolder agent.
 ---
 
-# /curry-train:new-experiment — scaffold a model package
+# Stage 1 entry point — scaffold a model package
 
 Create a four-file model package (`config.py`, `model.py`, `checkpoint.py`, `protocol.py`) under `curry_train/models/<name>/`, plus a starter Hydra config and a minimal dataset adapter. Most of the actual file generation is handed off to the **scaffolder** agent (see `agents/scaffolder.md`).
 
 ## When to invoke
 
-- User runs `/curry-train:new-experiment <name>`.
 - User says: "add a model called X", "I want to try architecture Y in curryTrain", "scaffold an experiment for Z".
 - User has an idea but no code yet — this skill is the entry point for Stage 1 (Skeleton).
 

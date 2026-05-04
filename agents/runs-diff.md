@@ -1,5 +1,5 @@
 ---
-description: Use this agent to compare two completed training runs and produce a concise variance-aware markdown diff (config, metrics, stability, verdict). Trigger when the user runs /curry-train:runs-diff, asks "did this change help", "is run A better than run B", or "compare two experiments". Reads run journals only; does not re-run training.
+description: Use this agent to compare two completed training runs and produce a concise variance-aware markdown diff (config, metrics, stability, verdict). Trigger when the user asks "did this change help", "is run A better than run B", or "compare two experiments". Reads run journals only; does not re-run training.
 capabilities:
   - Read curryTrain run journals (config.yaml, metrics.jsonl, events.jsonl, etc.)
   - Compute headline-metric statistics (final, best, last-10%-mean)

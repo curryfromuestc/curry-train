@@ -106,7 +106,7 @@ torchrun --nnodes=2 --nproc_per_node=8 \
 
 4. For mixed precision, default to `"bf16-mixed"` on Ampere/Hopper. fp16 is brittle; use only for older GPUs.
 
-5. After conversion, run `/curry-train:bench --steps=5` to confirm everything works end-to-end on the chosen strategy.
+5. After conversion, invoke the `bench` skill (e.g. ask Claude to "smoke-test the runtime for 5 steps") to confirm everything works end-to-end on the chosen strategy.
 
 ## Boundaries
 

@@ -33,7 +33,7 @@ curryTrain 不是又一个算子库或并行训练后端，而是把训练神经
 
 | 类别 | 数量 | 说明 |
 |---|---|---|
-| Skills | 47 | 5 user-invoked（slash 命令）+ 24 方法论 + 14 primitive 引用 + 4 基础设施 |
+| Skills | 47 | 1 user-invoked（`/curry-train:init`）+ 4 工作流（自然语言激活）+ 24 方法论 + 14 primitive + 4 基础设施 |
 | Agents | 4 | scaffolder / hpo-proposer / failure-diagnoser / runs-diff |
 | Hooks | 0 | 第一版不加自动 hook，避免误触发 |
 | MCP Servers | 0 | 不依赖外部服务 |
@@ -50,7 +50,7 @@ curryTrain 不是又一个算子库或并行训练后端，而是把训练神经
 /plugin install curry-train@curry-train
 ```
 
-第一行把 GitHub 仓库注册为一个 marketplace；第二行从这个 marketplace 里安装 `curry-train` 插件。安装后，slash 命令（`/curry-train:init`、`/curry-train:bench` 等）和所有方法论 skill 就可以在会话中使用。
+第一行把 GitHub 仓库注册为一个 marketplace；第二行从这个 marketplace 里安装 `curry-train` 插件。安装后，`/curry-train:init` 这个 slash 命令以及所有按描述自动激活的 skill 就可以在会话中使用了。
 
 ### 方式 B —— 本地开发安装
 
@@ -72,24 +72,26 @@ claude --plugin-dir /path/to/curry-train
 
 ## 快速上手
 
-```bash
-# 1. 在你当前工程目录里铺出 Python 模板
-/curry-train:init my-experiment
+显式的 slash 命令只有一个：`/curry-train:init`，剩下都靠自然语言提问触发。
 
-# 2. 按阶段走
-/curry-train:new-experiment my-model    # 调用 scaffolder agent，生成 model.py/dataset.py/config.yaml
-# ...逐阶段推进 1-6...
-/curry-train:diagnose                   # 出问题时调 failure-diagnoser
-/curry-train:runs-diff <a> <b>          # 对比两次 run，输出 markdown 报告
+```bash
+# 在你当前工程目录里铺出 Python 模板
+/curry-train:init my-experiment
 ```
 
-你也可以**直接用自然语言提问**，skill 会按描述自动激活，例如：
+之后用自然语言描述你想做的事，对应 skill 会自动激活：
 
-- "我的初始 loss 应该是多少？" → `stage2-init-loss-check`
-- "怎么找一个合适的学习率？" → `stage3-lr-range-test`
-- "这次提升是真的还是噪声？" → `stage3-multi-seed-variance` / `stage6-variance-aware-decision`
-- "OOM 了怎么办？" → `primitive-recompute` / `stage4-parallel-primitive-intro`
-- "训练 50000 步突然 loss 飙了" → `stage5-loss-spike-rollback`
+- "帮我加一个叫 my-model 的模型 / scaffold 一个新实验"        → `new-experiment`（Stage 1）
+- "smoke test 一下 runtime / 测一下一步要多久 / 多少 tokens/sec" → `bench`
+- "训练崩了 / loss 变 NaN / OOM 了 / 这次为啥不收敛"            → `diagnose`
+- "对比 run A 和 run B / 这次改动真的有用吗"                    → `runs-diff`
+- "我的初始 loss 应该是多少？"                                  → `stage2-init-loss-check`
+- "怎么找一个合适的学习率？"                                    → `stage3-lr-range-test`
+- "这次提升是真的还是噪声？"                                    → `stage3-multi-seed-variance` / `stage6-variance-aware-decision`
+- "OOM 了怎么办？"                                              → `primitive-recompute` / `stage4-parallel-primitive-intro`
+- "训练 50000 步突然 loss 飙了"                                 → `stage5-loss-spike-rollback`
+
+设计思想：方法论住在 skill 里，**通过你的描述自动触发**——不用记命令表。
 
 ## 技术栈选型（V1）
 
@@ -118,11 +120,11 @@ curry-train/
 │   └── marketplace.json         # marketplace 列表
 ├── README.md / README.zh.md
 ├── skills/                      # 47 个 SKILL.md
-│   ├── init/                    # /curry-train:init       —— 拷贝 Python 模板
-│   ├── new-experiment/          # /curry-train:new-experiment
-│   ├── runs-diff/               # /curry-train:runs-diff
-│   ├── diagnose/                # /curry-train:diagnose
-│   ├── bench/                   # /curry-train:bench
+│   ├── init/                    # /curry-train:init —— 唯一 slash 命令，拷贝 Python 模板
+│   ├── new-experiment/          # 自然语言激活，scaffold 新模型包
+│   ├── runs-diff/               # 自然语言激活，对比两次 run
+│   ├── diagnose/                # 自然语言激活，分析失败/卡住的 run
+│   ├── bench/                   # 自然语言激活，单步训练 smoke test
 │   ├── stage1-* / stage2-* / stage3-* / stage4-* / stage5-* / stage6-*  # 方法论
 │   ├── primitive-*              # 14 个底层积木的方法论 + 接口
 │   └── infra-*                  # Hydra / Fabric / Optuna / Logger
@@ -147,8 +149,8 @@ curry-train/
 - [ ] `cd /tmp/test && pip install -e .[all] && python -m curry_train.examples.e2e_smoke` 应该输出 `OK`
 - [ ] 在会话里问"how do I find a learning rate" → 应自动召唤 `stage3-lr-range-test`
 - [ ] 在会话里问"is my model overfitting" / "should I scale this idea up" → 应召唤 `stage3-small-scale-ablation` 或 `stage3-multi-seed-variance`
-- [ ] `/curry-train:diagnose` 应路由到 `failure-diagnoser` agent
-- [ ] `/curry-train:runs-diff` 在两个 journal 路径上应输出方差感知的 markdown 报告
+- [ ] 在会话里问"我的训练崩了，帮我看看" → 应召唤 `diagnose` 并路由到 `failure-diagnoser` agent
+- [ ] 在会话里问"对比 runs/A 和 runs/B" → 应召唤 `runs-diff` 并输出方差感知的 markdown 报告
 
 任何 skill 触发不准、内容不到位、Python 实现需要补的地方，都欢迎反馈。
 
