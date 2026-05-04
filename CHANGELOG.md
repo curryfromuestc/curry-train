@@ -18,6 +18,19 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) fo
 
 ### Security
 
+## [0.2.0] - 2026-05-04
+
+**Breaking** (allowed under pre-1.0 `0.x` bumps per `RELEASING.md`): four formerly user-invoked slash commands have been removed. Workflows that scripted `/curry-train:new-experiment`, `/curry-train:runs-diff`, `/curry-train:diagnose`, or `/curry-train:bench` will no longer match. The skills themselves still load and now activate from natural-language phrasing — see the trigger phrases in each skill's `description`.
+
+### Changed
+
+- Reduced the user-invoked slash-command surface to a single command, `/curry-train:init`. The other four formerly user-invoked skills (`new-experiment`, `runs-diff`, `diagnose`, `bench`) are now description-activated only. Their `description` fields list explicit trigger phrases ("compare run A and run B", "loss went to NaN", "smoke test the runtime", "scaffold a new model called X") so the router still picks them up reliably from plain English.
+- Cross-references in skill bodies, agent descriptions, and both READMEs now point users at skill names plus natural-language phrasings instead of the removed commands.
+
+### Removed
+
+- Slash-command exposure for `new-experiment`, `runs-diff`, `diagnose`, and `bench`. Concretely: `argument-hint`, `allowed-tools`, and the slash-command H1 are dropped from those four SKILL.md files. The skills remain loaded as description-activated skills.
+
 ## [0.1.2] - 2026-05-04
 
 ### Fixed
@@ -45,7 +58,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) fo
 - English (`README.md`) and Chinese (`README.zh.md`) documentation.
 - Release process documentation in `RELEASING.md`.
 
-[Unreleased]: https://github.com/curryfromuestc/curry-train/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/curryfromuestc/curry-train/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/curryfromuestc/curry-train/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/curryfromuestc/curry-train/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/curryfromuestc/curry-train/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/curryfromuestc/curry-train/releases/tag/v0.1.0
