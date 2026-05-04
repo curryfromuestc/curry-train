@@ -1,0 +1,26 @@
+{
+  "name": "curry-train",
+  "owner": {
+    "name": "yanggl",
+    "url": "https://github.com/curryfromuestc"
+  },
+  "metadata": {
+    "description": "Methodology-first deep learning training framework, packaged as a Claude Code plugin.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "curry-train",
+      "source": ".",
+      "description": "Methodology-first deep learning training framework. Idea is cheap; infrastructure that lets you validate ideas fast is valuable.",
+      "keywords": [
+        "training",
+        "deep-learning",
+        "methodology",
+        "agent-native",
+        "transformer",
+        "snn"
+      ]
+    }
+  ]
+}
