@@ -18,3 +18,5 @@ env/
 build/
 dist/
 *.egg-info/
+
+/.humanize/
