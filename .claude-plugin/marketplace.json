@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Methodology-first deep learning training framework, packaged as a Claude Code plugin.",
-    "version": "0.1.1"
+    "version": "0.1.2"
   },
   "plugins": [
     {
       "name": "curry-train",
       "source": "./",
       "description": "Methodology-first deep learning training framework. Idea is cheap; infrastructure that lets you validate ideas fast is valuable.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": {
         "name": "yanggl"
       },

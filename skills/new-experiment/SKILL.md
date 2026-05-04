@@ -2,7 +2,8 @@
 name: new-experiment
 description: Scaffold a new model + dataset + config triple inside an existing curryTrain project. Use when the user runs /curry-train:new-experiment, asks to "add a new model to curryTrain", "scaffold a new experiment", "generate model.py/dataset.py/config.yaml for X", or describes an idea they want to start training. Delegates the actual generation to the scaffolder agent.
 argument-hint: "<model-name> [--task=lm|cls|mt|cv|snn] [--from=<hf-path>]"
-allowed-tools: Bash, Read, Write, Glob, Grep
+allowed-tools: ["Bash", "Read", "Write", "Glob", "Grep"]
+disable-model-invocation: true
 ---
 
 # /curry-train:new-experiment — scaffold a model package

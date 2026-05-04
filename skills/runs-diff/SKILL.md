@@ -2,7 +2,7 @@
 name: runs-diff
 description: Compare two training runs and produce a concise markdown diff covering config, key metrics, loss curves, and grad-norm trajectory. Use when the user runs /curry-train:runs-diff, asks to "compare run A and run B", "diff two experiments", "did this change actually help", or "is this run better than the previous one". This is both the implementation of the action and the methodology guide for variance-aware comparison.
 argument-hint: "<run-a> <run-b> [--metric=<name>]"
-allowed-tools: Bash, Read, Glob, Grep
+allowed-tools: ["Bash", "Read", "Glob", "Grep"]
 ---
 
 # /curry-train:runs-diff — compare two runs

@@ -2,7 +2,8 @@
 name: init
 description: Bootstrap a new curryTrain project by copying the framework Python template into the user's working directory. Use when the user runs /curry-train:init, asks to "start a new training project with curryTrain", "initialize curryTrain", "scaffold a curryTrain project", or wants the framework code copied locally for editing.
 argument-hint: "[target-dir] [--force]"
-allowed-tools: Bash, Read, Write, Glob
+allowed-tools: ["Bash", "Read", "Write", "Glob"]
+disable-model-invocation: true
 ---
 
 # /curry-train:init — bootstrap a curryTrain project

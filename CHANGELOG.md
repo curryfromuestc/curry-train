@@ -18,6 +18,13 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) fo
 
 ### Security
 
+## [0.1.2] - 2026-05-04
+
+### Fixed
+
+- User-invoked SKILL.md files (`init`, `new-experiment`, `runs-diff`, `diagnose`, `bench`) declared `allowed-tools` as a comma-separated string (`Bash, Read, Write, Glob`). Claude Code's marketplace resolver expects a YAML array or a space-separated string and treated the comma form as a single unknown tool name, which prevented the skills from registering as slash commands. Switched to YAML flow-style array (`["Bash", "Read", "Write", "Glob"]`), matching the format used by every other audited marketplace plugin.
+- Added `disable-model-invocation: true` to file-writing skills (`init`, `new-experiment`) so the destructive operations are only triggered by an explicit slash command, never via description-based auto-activation. Read-only skills (`bench`, `diagnose`, `runs-diff`) keep model-invocation enabled so users can also reach them through natural-language phrasing.
+
 ## [0.1.1] - 2026-05-04
 
 ### Fixed
@@ -38,6 +45,7 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) fo
 - English (`README.md`) and Chinese (`README.zh.md`) documentation.
 - Release process documentation in `RELEASING.md`.
 
-[Unreleased]: https://github.com/curryfromuestc/curry-train/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/curryfromuestc/curry-train/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/curryfromuestc/curry-train/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/curryfromuestc/curry-train/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/curryfromuestc/curry-train/releases/tag/v0.1.0

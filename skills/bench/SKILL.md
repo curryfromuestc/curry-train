@@ -2,7 +2,7 @@
 name: bench
 description: Run a short, reproducible benchmark of one optimizer step (forward + backward + optimizer step over N microbatches) using the project's registered runtime. Use when the user runs /curry-train:bench, asks to "benchmark a training step", "measure throughput", "time one optimizer step", or "smoke test the runtime". Wraps run_accumulated_step from curry_train.benchmark.
 argument-hint: "[--model=<name>] [--steps=N] [--accum=K]"
-allowed-tools: Bash, Read, Write, Glob
+allowed-tools: ["Bash", "Read", "Write", "Glob"]
 ---
 
 # /curry-train:bench — quick training-step benchmark
