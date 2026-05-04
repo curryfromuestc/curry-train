@@ -1,6 +1,6 @@
 {
   "name": "curry-train",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Methodology-first deep learning training framework. Idea is cheap; infrastructure that lets you validate ideas fast is valuable.",
   "author": {
     "name": "yanggl"

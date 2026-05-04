@@ -18,6 +18,13 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) fo
 
 ### Security
 
+## [0.1.1] - 2026-05-04
+
+### Fixed
+
+- `marketplace.json` plugin entry used `"source": "."` (bare dot), which Claude Code reports as an unsupported source type and which prevents `/plugin install curry-train@curry-train` from succeeding. Changed to `"source": "./"` to match the working pattern used by other marketplaces.
+- Added `version` and `author` fields to the marketplace plugin entry so the listing matches the format consumed by Claude Code's marketplace resolver.
+
 ## [0.1.0] - 2026-05-04
 
 ### Added
@@ -31,5 +38,6 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) fo
 - English (`README.md`) and Chinese (`README.zh.md`) documentation.
 - Release process documentation in `RELEASING.md`.
 
-[Unreleased]: https://github.com/curryfromuestc/curry-train/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/curryfromuestc/curry-train/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/curryfromuestc/curry-train/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/curryfromuestc/curry-train/releases/tag/v0.1.0
